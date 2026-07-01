@@ -107,6 +107,15 @@ def rate_song(user_id: str, song_id: str, score: int) -> Rating:
 
     db.session.commit()
 
+    # Notify the song's original sharer that someone rated their song
+    # (mirrors the notification pattern in add_to_playlist; skip if they rated their own song)
+    if song.shared_by != user_id:
+        create_notification(
+            user_id=song.shared_by,
+            notification_type="song_rated",
+            body=f"{rater.username} rated your song '{song.title}' {score} stars.",
+        )
+
     return rating
 
 
