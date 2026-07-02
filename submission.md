@@ -53,8 +53,9 @@ score (1–5), looks up the song and rater, then **creates or updates a `Rating`
 per user per song, enforced by a UniqueConstraint) and commits.
 
 Notably, `rate_song` does **not** create any Notification — even though the sibling function
-`add_to_playlist` in the same file *does* notify the song's original sharer. That missing step
-is Issue #4.
+`add_to_playlist` in the same file *does* notify the song's original sharer. The two functions
+otherwise follow the same shape (validate input, look up the song, persist a change), so this
+is the one point where their behavior diverges.
 
 ### Patterns I noticed
 - **Thin routes, fat services** — routes only parse input and format output; all logic is in `services/`.
@@ -213,4 +214,4 @@ removed the notification block, and passes again once restored. A companion test
 ---
 
 ## Git Log Screenshot
-<!-- Paste screenshot of `git log --oneline` on bugfix/mixtape here before submitting. -->
+![alt text](gitlog_screenshot.png)
